@@ -23,7 +23,9 @@ Name: ______________________    Date: ______________
 
 ## Calculate
 
-| Quantity | Working | Answer |
+In **Your calculation**, write the formula with your numbers in it. In **Result**, write what you get, with its unit.
+
+| Quantity | Your calculation | Result |
 | --- | --- | --- |
 | Steering top speed (module rps) | | |
 | **Steering kV** = 12 / top speed | | |
