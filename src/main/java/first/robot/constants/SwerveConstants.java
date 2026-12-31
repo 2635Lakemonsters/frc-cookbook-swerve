@@ -90,7 +90,8 @@ public final class SwerveConstants {
   public static final double MAX_TURN_SPEED = Math.PI; // rad/s
 
   // --- Drive to a point ---
-  // TODO: your point, in field coordinates. (0, 0) is the center of the field.
+  // TODO: your point, in field coordinates. (0, 0) is the center of the field, and +X points toward
+  // the blue alliance wall.
   public static final Pose2d POINT = new Pose2d(3.0, 1.0, Rotation2d.fromDegrees(90));
 
   public static final double POINT_SPEED = 2.0; // m/s

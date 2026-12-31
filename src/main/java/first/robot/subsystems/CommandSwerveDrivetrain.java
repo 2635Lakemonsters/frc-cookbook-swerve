@@ -184,7 +184,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
 
   // --- What the commands are built from ---
 
-  /** Drives relative to the field: +X is away from the red alliance wall. */
+  /** Drives relative to the field: +X points toward the blue alliance wall. */
   void driveField(Translation2d velocity, double turnSpeed) {
     var heading = getPose().getRotation();
     driveRobot(

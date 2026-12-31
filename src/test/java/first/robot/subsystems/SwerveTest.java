@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 import org.wpilib.command2.Commands;
+import org.wpilib.hardware.hal.AllianceStationID;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.kinematics.ChassisVelocities;
 
@@ -48,6 +49,18 @@ class SwerveTest {
   void spinsCounterclockwise() {
     driveFor(0, 0, 1, 1);
     assertTrue(simulation.getTruePose().getRotation().getDegrees() > 40);
+  }
+
+  @Test
+  void forwardIsAwayFromTheDriver() {
+    // Red drivers look toward the blue wall, which is +X. Blue drivers look the other way.
+    bench.run(drivetrain.drive(() -> 0.4, () -> 0, () -> 0), 1);
+    double red = simulation.getTruePose().getX();
+    assertTrue(red > 0.5);
+
+    bench.setAlliance(AllianceStationID.BLUE_1);
+    bench.run(drivetrain.drive(() -> 0.4, () -> 0, () -> 0), 1);
+    assertTrue(simulation.getTruePose().getX() < red - 0.5);
   }
 
   @Test

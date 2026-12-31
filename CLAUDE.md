@@ -31,7 +31,8 @@ Order of ideas: conventions, steering, driving on blocks, driving on the floor, 
 
 ## Conventions
 
-- +X forward, +Y left, counterclockwise positive. (0, 0) is the center of the field.
+- Robot: +X is the front, +Y left, counterclockwise positive.
+- Field (new in 2027): (0, 0) is the center, and +X points toward the blue alliance wall for both alliances.
 - Steering is in module rotations. **Drive gains are in motor rotations**, because CTRE's swerve code uses them that way.
 - `TunerConstants` says what the hardware is, and keeps the layout and names Tuner X generates, so a generated file can replace it. `CommandSwerveDrivetrain` keeps its name for the same reason. Everything else is in `SwerveConstants`.
 - `CommandSwerveDrivetrain` puts our gains, `RemoteCANcoder` and voltage control in place of whatever Tuner wrote.

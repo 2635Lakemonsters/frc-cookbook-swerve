@@ -46,9 +46,8 @@ class SwerveBench {
   private void reset() {
     every20ms = () -> {};
     DriverStationSim.setDsAttached(true);
-    DriverStationSim.setAllianceStationId(AllianceStationID.RED_1);
     DriverStationSim.setRobotMode(RobotMode.TELEOPERATED);
-    DriverStationSim.setEnabled(true);
+    setAlliance(AllianceStationID.RED_1);
     var model = new SwerveModel();
     drivetrain.steerKv.set(model.steerKv);
     drivetrain.steerKs.set(0);
@@ -73,6 +72,14 @@ class SwerveBench {
     run(drivetrain.pointWheels(Rotation2d.ZERO), 0.8);
     simulation.putBack();
     run(drivetrain.pointWheels(Rotation2d.ZERO), 0.1);
+  }
+
+  /** Changes alliance while disabled, because the drivetrain ignores a change during a match. */
+  void setAlliance(AllianceStationID station) {
+    DriverStationSim.setEnabled(false);
+    DriverStationSim.setAllianceStationId(station);
+    run(drivetrain.pointWheels(Rotation2d.ZERO), 0.1);
+    DriverStationSim.setEnabled(true);
   }
 
   /** Runs a command for some seconds, or until it finishes. Returns how long that took. */

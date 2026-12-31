@@ -94,7 +94,7 @@ Fill in `Robot.java`: create the drivetrain, call `measure()` every 5 ms, bind t
 
 Copy `simgui-ds.json`, which sets up the keys. Then add `SwerveBench.java`, `SwerveTest.java` and `MyGainsTest.java`. `SwerveBench` is mostly plumbing, so copying it is fine.
 
-**Checkpoint:** run the tests. Twelve pass. The three in `MyGainsTest` are skipped, because the gains are still 0. Warnings about stale CAN messages are harmless here.
+**Checkpoint:** run the tests. Thirteen pass. The three in `MyGainsTest` are skipped, because the gains are still 0. Warnings about stale CAN messages are harmless here.
 
 ## Stage 10: Run it
 

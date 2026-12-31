@@ -46,7 +46,10 @@ Make these decisions once, and use them everywhere:
 | Turning | Counterclockwise, seen from above, is positive. This goes for the robot and for each module |
 | Steering angle | Module rotations. 0 is forward, 0.25 is left |
 | Drive speed | **Motor** rotations per second (motor rps) |
-| Field position | Meters from the center of the field |
+| Field position | Meters from the center of the field. +X points toward the **blue** alliance wall, whichever alliance you're on |
+| Field heading | 0° faces the blue wall. A blue robot facing away from its own drivers reads 180° |
+
+**This is new in 2027.** The origin used to be a corner of the field, with +X pointing away from the blue wall. Positions and paths from older code will be wrong. Robot directions haven't changed: +X is still the front.
 
 **Watch the drive units.** CTRE's swerve code works in motor rotations for driving, but module rotations for steering. A gain worked out in wheel rotations would be about 6 times too big.
 
