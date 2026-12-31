@@ -2,6 +2,8 @@
 
 A lesson and working code that teach FRC students to tune a swerve drive chassis, first in simulation and then on a real robot. It comes from FRC Team 2635, the Lake Monsters, and other teams are welcome to copy and change it.
 
+Part of the [FRC cookbook](https://github.com/2635Lakemonsters/frc-cookbook), where you'll find all the recipes and the order to do them in.
+
 It is the fourth recipe in the cookbook, after the elevator, arm and shooter. It covers steering, driving, wheel slip, odometry, holding a heading and driving to a point. It is about tuning, not design, and doesn't cover path following.
 
 It is built on CTRE's Phoenix 6 swerve code, and takes the `TunerConstants.java` that Phoenix Tuner X generates.
