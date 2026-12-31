@@ -1,6 +1,6 @@
 # Worksheet: tune a swerve chassis
 
-Fill this in as you work through [the recipe](SWERVE_RECIPE.md), so your numbers are in one place. Write each prediction **before** you run it. Include units.
+Fill this in as you work through [the recipe](SWERVE_RECIPE.md), so your numbers are in one place. Write each prediction **before** you run it. Include units. Write results to three significant figures, but keep all the digits in your calculator for the next step.
 
 Name: ______________________    Date: ______________
 
