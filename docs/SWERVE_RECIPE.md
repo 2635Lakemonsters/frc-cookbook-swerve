@@ -81,6 +81,8 @@ kV = 12 / top speed        (top speed in module rotations per second)
 
 Put your answer in `STEER_KV`, then run **WPILib: Test Robot Code**. `MyGainsTest` says if it is too high or too low. It skips any gain that is still 0.
 
+The test doesn't move anything. It compares your number with one calculated from the motor's specifications and the gear ratio, and allows 10% either way. Passing means your arithmetic and units are right. Whether the module really behaves that way is what you measure next.
+
 ### Check the directions, then measure
 
 Do this before using any feedback. If a direction is wrong, feedback drives the module harder the wrong way.
