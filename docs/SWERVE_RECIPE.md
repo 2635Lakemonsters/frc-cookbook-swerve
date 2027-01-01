@@ -127,11 +127,11 @@ Hold **Z**, then **X**, and watch the plot. Try each kP:
 | --- | --- | --- |
 | 25 | Within 2° after 0.34 s | None |
 | 50 | 0.16 s | None |
-| 100 | 0.10 s | Up to 6° |
+| 100 | 0.10 s | 0° to 10° |
 | 200 | About 0.2 s | About 20° |
 | 400 | 0.2 to 0.8 s | 20° to 40° |
 
-Above 50, no two tries are quite the same, so repeat each one a few times. Ignore the first tries after starting the simulator, when its timing is less steady.
+Above 50, no two tries are quite the same, so repeat each one a few times. Ignore the first tries after starting the simulator, when its timing is less steady. At 100 you are on the edge: one start of the simulator may show overshoot, and the next hardly any.
 
 **Why does it overshoot?** The Talon acts on what the CANcoder last told it, and that can be 10 ms old. At full speed the module turns nearly 5 times a second, which is 18° in 10 ms. With a high kP, the Talon keeps pushing at full voltage until the *old* reading arrives at the goal. By then the module is past it.
 
