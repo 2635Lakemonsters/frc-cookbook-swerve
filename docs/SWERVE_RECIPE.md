@@ -296,7 +296,7 @@ Predict which kA is highest and which is lowest. Then measure each with a 1 V st
 | On blocks | `Sim > On blocks` = true | The wheels turn in the air |
 | A bigger step | `Test drive volts` = 3 instead of 1 | The same drive, pushed harder |
 
-Change one thing at a time, and put it back before the next. Measure each at least twice. If the two differ, point the wheels forward with **Z** and measure again.
+Change one thing at a time, and put it back before the next. Measure each at least twice. If the two differ, go to **Teleoperated**, hold **Z** to point the wheels forward, then go back to **Utility** and measure again.
 
 <details>
 <summary>Check your answers (try the experiment first)</summary>
