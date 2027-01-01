@@ -139,7 +139,12 @@ Above 50, no two tries are quite the same, so repeat each one a few times. Ignor
 
 ### Experiment: friction
 
-Set `Sim > Steer friction (V)` to 0.3 and leave kS at 0. Predict where the wheel stops, then try it:
+Set `Sim > Steer friction (V)` to 0.3 and leave kS at 0. Predict how far short of the goal the wheel stops with `Steer kP` at 50, then try it.
+
+Next, predict what setting `Steer kS` to 0.3 does, and try that too. Put both back to 0.
+
+<details>
+<summary>Check your answers (try the experiment first)</summary>
 
 | Steer kP | Stops short by |
 | --- | --- |
@@ -147,7 +152,9 @@ Set `Sim > Steer friction (V)` to 0.3 and leave kS at 0. Predict where the wheel
 | 50 | 2.3° |
 | 100 | 1.1° |
 
-Check a row: it stops where `kP * error = friction voltage`. Now set `Steer kS` to 0.3. The error disappears, and you didn't need more kP. Put both back to 0.
+The wheel stops where `kP * error = friction voltage`. With `Steer kS` at 0.3, the error disappears, and you didn't need more kP.
+
+</details>
 
 ### What about kD?
 
