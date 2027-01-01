@@ -104,10 +104,28 @@ Name: ______________________    Date: ______________
 | Spinning | | | | |
 | 20 kg extra | | | | |
 
-| Experiment | Predicted | Actual |
-| --- | --- | --- |
-| kV 10% low, kP = 0: error at 1 m/s and at 2 m/s | | |
-| Drive friction 0.2, kP = 0: error at 1 m/s and at 2 m/s | | |
+### Add feedback for speed
+
+How far below the goal is the speed, in motor rps?
+
+| Try | Drive kP | Predicted at 1 m/s | Actual at 1 m/s | Predicted at 2 m/s | Actual at 2 m/s |
+| --- | --- | --- | --- | --- | --- |
+| Your gains | 0 | | | | |
+| No kV | 0.1 | | | | |
+| No kV | 0.4 | | | | |
+| kV 10% low | 0 | | | | |
+| kV 10% low | 0.2 | | | | |
+| Friction 0.2 V | 0 | | | | |
+| Friction 0.2 V | 0.2 | | | | |
+
+| Question | Answer |
+| --- | --- |
+| Which error is the same at both speeds, and which grows? | |
+| What does that say about which gain is wrong? | |
+
+| Gains I chose | |
+| --- | --- |
+| `DRIVE_KP` | |
 
 ## Step 5: Don't let the wheels slip
 

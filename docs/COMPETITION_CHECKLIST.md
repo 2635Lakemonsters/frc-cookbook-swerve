@@ -27,8 +27,9 @@ In `SwerveConstants.java`. [Why these matter](SWERVE_RECIPE.md#step-4-put-it-on-
 | Robot mass, with battery and bumpers | | Scale |
 | Moment of inertia (simulation only) | | CAD |
 | Top speeds for drivers | | Start low |
+| Equivalent mass of the spinning parts, `SPINNING_MASS` | | A guess. Step 8 checks the kA that comes from it |
 
-- [ ] Calculate steering kV, drive kV and drive kA. `MyGainsTest` passes.
+- [ ] Calculate steering kV, drive kV and drive kA. `MyGainsTest` passes **with none skipped**. It skips any gain that's still 0.
 - [ ] `STEER_KV`, `DRIVE_KV` and `DRIVE_KA` are calculated. Every other gain is 0.
 - [ ] `SLIP_CURRENT` is 40 or less until step 7.
 - [ ] **Pass:** two people checked every number separately.
@@ -79,9 +80,10 @@ In `SwerveConstants.java`. [Why these matter](SWERVE_RECIPE.md#step-4-put-it-on-
 
 [Why](SWERVE_RECIPE.md#add-feedback-for-speed)
 
-- [ ] With 3 m of clear floor, step `Test drive volts` to 1 from rest. `kA = (volts - kS - kV * speed) / acceleration` = ______
+- [ ] With 3 m of clear floor, hold **Z** in **Teleoperated** to point the wheels forward. Then choose **Utility**, and step `Test drive volts` to 1 from rest. `kA = (volts - kS - kV * speed) / acceleration` = ______
+- [ ] Do it all again. kA = ______ If the two differ much, find out why.
 - [ ] Start with drive kP = 0.05, and double it until the drive chatters. Go back to about half.
-- [ ] **Pass:** at 1 and 2 m/s, the speed settles within 5% of the goal.
+- [ ] **Pass:** in Teleoperated, hold **C** with `Test speed (m per s)` at 1, then 2. Each time the speed settles within 5% of the goal. **Make sure there's room before the 2 m/s run.**
 
 ## 9. Odometry
 
