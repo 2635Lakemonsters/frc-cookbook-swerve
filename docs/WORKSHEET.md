@@ -1,6 +1,8 @@
 # Worksheet: tune a swerve chassis
 
-Fill this in as you work through [the recipe](SWERVE_RECIPE.md), so your numbers are in one place. Write each prediction **before** you run it. Include units. Write results to three significant figures, but keep all the digits in your calculator for the next step.
+Fill this in as you work through [the recipe](SWERVE_RECIPE.md), so your numbers are in one place. It follows the recipe's steps. Write each prediction **before** you run it. Include units. Write results to three significant figures, but keep all the digits in your calculator for the next step.
+
+In **Your calculation**, write the formula with your numbers in it. In **Result**, write what you get, with its unit.
 
 Name: ______________________    Date: ______________
 
@@ -21,16 +23,65 @@ Name: ______________________    Date: ______________
 | Extra mass the spinning parts feel like (guess) | 4.5 kg |
 | Grip | 1.1 |
 
-## Calculate
-
-In **Your calculation**, write the formula with your numbers in it. In **Result**, write what you get, with its unit.
+## Step 2: Steer the modules
 
 | Quantity | Your calculation | Result |
 | --- | --- | --- |
 | Steering top speed (module rps) | | |
 | **Steering kV** = 12 / top speed | | |
+
+| First run: no friction | |
+| --- | --- |
+| Predicted speed with 1 V | |
+| Predicted speed with 2 V | |
+| Speed with 1 V | |
+| Speed with 2 V | |
+| kV = 1 / (speed2 − speed1) | |
+| kS = 1 − kV × speed1 | |
+
+| Second run: `Steer friction (V)` = 0.3 | |
+| --- | --- |
+| Predicted speed with 1 V | |
+| Predicted speed with 2 V | |
+| Speed with 1 V | |
+| Speed with 2 V | |
+| kV = 1 / (speed2 − speed1) | |
+| kS = 1 − kV × speed1 | |
+
+| Experiment | Predicted | Actual |
+| --- | --- | --- |
+| Steering friction 0.3, kP = 50, kS = 0: how far short? | | |
+| Which kP starts to overshoot? | | |
+
+## Step 3: Drive with the wheels off the floor
+
+| Quantity | Your calculation | Result |
+| --- | --- | --- |
 | Drive top speed (motor rps) | | |
 | **Drive kV** = 12 / top speed | | |
+
+| First run: on blocks, no friction | |
+| --- | --- |
+| Predicted speed with 2 V | |
+| Predicted speed with 4 V | |
+| Speed with 2 V | |
+| Speed with 4 V | |
+| kV = 2 / (speed2 − speed1) | |
+| kS = 2 − kV × speed1 | |
+
+| Second run: on blocks, `Drive friction (V)` = 0.2 | |
+| --- | --- |
+| Predicted speed with 2 V | |
+| Predicted speed with 4 V | |
+| Speed with 2 V | |
+| Speed with 4 V | |
+| kV = 2 / (speed2 − speed1) | |
+| kS = 2 − kV × speed1 | |
+
+## Step 4: Put it on the floor
+
+| Quantity | Your calculation | Result |
+| --- | --- | --- |
 | R = 12 / stall current | | |
 | Kt = stall torque / stall current | | |
 | Torque per volt = Kt / R | | |
@@ -38,25 +89,10 @@ In **Your calculation**, write the formula with your numbers in it. In **Result*
 | Distance per radian = wheel radius / gear ratio | | |
 | Inertia at the motor | | |
 | **Drive kA** = inertia × 2π / torque per volt | | |
-| Force per wheel before it slips | | |
-| Motor torque at that force | | |
-| **Slip current** = torque / Kt | | |
 
-## Measure
-
-| Steering | No friction | `Steer friction (V)` = 0.3 |
+| Experiment | Predicted | Actual |
 | --- | --- | --- |
-| Speed with 1 V | | |
-| Speed with 2 V | | |
-| kV = 1 / (speed2 − speed1) | | |
-| kS = 1 − kV × speed1 | | |
-
-| Driving, on blocks | No friction | `Drive friction (V)` = 0.2 |
-| --- | --- | --- |
-| Speed with 2 V | | |
-| Speed with 4 V | | |
-| kV = 2 / (speed2 − speed1) | | |
-| kS = 2 − kV × speed1 | | |
+| Which has the highest kA: straight, spinning, or extra mass? | | |
 
 | Drive kA, from a 1 V step | Volts | Speed | Acceleration | kA |
 | --- | --- | --- | --- | --- |
@@ -64,32 +100,53 @@ In **Your calculation**, write the formula with your numbers in it. In **Result*
 | Spinning | | | | |
 | 20 kg extra | | | | |
 
+| Experiment | Predicted | Actual |
+| --- | --- | --- |
+| kV 10% low, kP = 0: error at 1 m/s and at 2 m/s | | |
+| Drive friction 0.2, kP = 0: error at 1 m/s and at 2 m/s | | |
+
+## Step 5: Don't let the wheels slip
+
+| Quantity | Your calculation | Result |
+| --- | --- | --- |
+| Force per wheel before it slips | | |
+| Motor torque at that force | | |
+| **Slip current** = torque / Kt | | |
+
 | Against a wall | |
 | --- | --- |
 | Current when the wheels break loose | |
 | Limit I chose | |
 
-## Experiments
+| Experiment | Predicted | Actual |
+| --- | --- | --- |
+| Limit 120 A: odometry error at 3 m/s | | |
+| Limit 40 A: odometry error at 3 m/s | | |
+| Worn tread, grip 0.8, limit 40 A: odometry error at 3 m/s | | |
 
-| Step | Experiment | Predicted | Actual |
-| --- | --- | --- | --- |
-| 2 | Steering friction 0.3, kP = 50, kS = 0: how far short? | | |
-| 2 | Which kP starts to overshoot? | | |
-| 4 | Which has the highest kA: straight, spinning, or extra mass? | | |
-| 4 | kV 10% low, kP = 0: error at 1 m/s and at 2 m/s | | |
-| 4 | Drive friction 0.2, kP = 0: error at 1 m/s and at 2 m/s | | |
-| 5 | Limit 120 A: odometry error at 3 m/s | | |
-| 5 | Limit 40 A: odometry error at 3 m/s | | |
-| 5 | Worn tread, grip 0.8, limit 40 A: odometry error at 3 m/s | | |
-| 6 | True radius 1.95 in: radius from your measurement | | |
-| 7 | Heading kP = 2: time to recover from a shove | | |
-| 7 | Drive to a point with both kPs at 0: how far off? | | |
-| 7 | Drive to a point with true radius 1.9 in: how far off, really? | | |
-| 8 | Which change moves LQR's kP most? | | |
+## Step 6: Trust the odometry
 
-## Feedback gains
+| Experiment | Predicted | Actual |
+| --- | --- | --- |
+| True radius 1.95 in: radius from your measurement | | |
 
-| | By hand | LQR | What you noticed |
+## Step 7: Hold a heading, then drive to a point
+
+| Experiment | Predicted | Actual |
+| --- | --- | --- |
+| Heading kP = 2: time to recover from a shove | | |
+| Drive to a point with both kPs at 0: how far off? | | |
+| Drive to a point with true radius 1.9 in: how far off, really? | | |
+
+## Step 8: Let LQR choose kP
+
+| Experiment | Predicted | Actual |
+| --- | --- | --- |
+| Which change moves LQR's kP most? | | |
+
+Compare LQR's gains with the ones you chose in the earlier steps.
+
+| Feedback gains | By hand | LQR | What you noticed |
 | --- | --- | --- | --- |
 | Steering kP | | | |
 | Drive kP | | | |
