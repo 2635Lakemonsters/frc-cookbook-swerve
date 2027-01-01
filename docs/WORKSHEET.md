@@ -91,7 +91,7 @@ Name: ______________________    Date: ______________
 | Torque per volt = Kt / R | | |
 | Mass each drive motor moves = (robot mass + equivalent mass of spinning parts) / number of drive motors | | |
 | Effective radius at the motor = wheel radius / gear ratio | | |
-| Inertia at the motor | | |
+| Inertia at the motor = mass each drive motor moves × (effective radius)² | | |
 | **Drive kA** = inertia × 2π / torque per volt | | |
 
 | Experiment | Predicted | Actual |
@@ -113,8 +113,8 @@ Name: ______________________    Date: ______________
 
 | Quantity | Your calculation | Result |
 | --- | --- | --- |
-| Force per wheel before it slips | | |
-| Motor torque at that force | | |
+| Force per wheel before it slips = grip × robot mass × 9.81 / 4 | | |
+| Motor torque at that force = force × wheel radius / gear ratio | | |
 | **Slip current** = torque / Kt | | |
 
 | Against a wall | |
