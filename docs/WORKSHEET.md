@@ -90,7 +90,7 @@ Name: ______________________    Date: ______________
 | Kt = stall torque / stall current | | |
 | Torque per volt = Kt / R | | |
 | Mass each drive motor moves = (robot mass + equivalent mass of spinning parts) / number of drive motors | | |
-| Distance per radian = wheel radius / gear ratio | | |
+| Effective radius at the motor = wheel radius / gear ratio | | |
 | Inertia at the motor | | |
 | **Drive kA** = inertia × 2π / torque per volt | | |
 

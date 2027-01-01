@@ -121,7 +121,7 @@ The recipe leaves these for the student to find. `MyGainsTest` accepts anything 
 | Drive kS, with friction 0.2 | 15.2 and 32.2 rps give kV 0.118 and kS 0.20 | |
 | R, Kt, torque per volt | | `0.0321 Ω`, `0.0191 N·m/A`, `0.596 N·m/V` |
 | Mass per motor | | `39.5 / 4 = 9.88 kg` |
-| Distance per radian | | `0.0508 / 6.027 = 0.00843 m` |
+| Effective radius at the motor | | `0.0508 / 6.027 = 0.00843 m` |
 | Inertia at the motor | | `9.88 * 0.00843² = 7.0e-4 kg·m²` |
 | Drive kA, straight | 0.0079 | `7.0e-4 * 2π / 0.596 = 0.0074` |
 | Drive kA, spinning | 0.0065 | 0.0061 |

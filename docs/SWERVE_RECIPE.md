@@ -222,19 +222,19 @@ You know this from a bicycle. A kilogram on the rim is harder to get going than 
 **2. How does that mass act on the motor?** The wheels and gears stand between them. For each radian the motor turns, the robot moves only
 
 ```
-distance per radian = wheel radius / gear ratio        (0.0508 m / 6.027)
+effective radius at the motor = wheel radius / gear ratio        (0.0508 m / 6.027)
 ```
 
 That makes the mass act like a small flywheel on the motor shaft. Its **moment of inertia**, which says how hard something is to spin up, is:
 
 ```
-inertia at the motor = mass each motor moves * (distance per radian)²
+inertia at the motor = mass each motor moves * (effective radius)²
 ```
 
 <details>
-<summary>What is "distance per radian", and why is it squared? (optional)</summary>
+<summary>What is the effective radius, and why is it squared? (optional)</summary>
 
-> **Distance per radian is a radius.** A radian is the turn that moves a wheel's rim by exactly one radius. So a wheel of radius 5 cm moves the robot 5 cm for each radian it turns.
+> **The effective radius is the distance the robot moves for each radian the motor turns.** That is a radius, because a radian is the turn that moves a wheel's rim by exactly one radius. So a wheel of radius 5 cm moves the robot 5 cm for each radian it turns.
 >
 > Our motor turns 6.027 times as far as its wheel, so for each radian of the **motor**, the robot moves 0.0508 m / 6.027 = 0.0084 m. That is the radius of the wheel you could bolt **straight onto the motor shaft**, with no gearbox, and get the same motion. The robot behaves as if each motor drove it on a wheel about **17 mm across**.
 >
@@ -535,7 +535,7 @@ The [competition checklist](COMPETITION_CHECKLIST.md) has these steps in a form 
 5. **kA, on the floor,** with a 1 V step and a few meters of room. The difference between your measurement and your calculation tells you how good the mass estimates are:
 
    ```
-   mass = 4 * kA * torque per volt / (2π * (distance per radian)²)
+   mass = 4 * kA * torque per volt / (2π * (effective radius)²)
    ```
 
    Subtract the weight you measured on a scale. What's left is `SPINNING_MASS`.
