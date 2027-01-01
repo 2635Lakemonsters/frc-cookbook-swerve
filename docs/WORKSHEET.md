@@ -53,6 +53,10 @@ Name: ______________________    Date: ______________
 | Steering friction 0.3, kP = 50, kS = 0: how far short? | | |
 | Which kP starts to overshoot? | | |
 
+| Gains I chose | |
+| --- | --- |
+| `STEER_KP` | |
+
 ## Step 3: Drive with the wheels off the floor
 
 | Quantity | Your calculation | Result |

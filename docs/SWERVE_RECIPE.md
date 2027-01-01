@@ -160,7 +160,9 @@ The wheel stops where `kP * error = friction voltage`. With `Steer kS` at 0.3, t
 
 Leave it at 0 for now. In simulation, kD = 1 reduces the overshoot at kP = 200, and kD = 2 nearly removes it. On a real module, kD also amplifies noise and gear backlash. Try it only if you need more kP than you can otherwise use.
 
-Put your gains in `SwerveConstants.java`. The next steps need the wheels to hold their direction.
+### Choose your gains
+
+Take the kP where you first saw overshoot, and **halve it**. Write it on your worksheet. Put it in `STEER_KP` in `SwerveConstants.java`, along with your `STEER_KV`. Leave `STEER_KS` and `STEER_KD` at 0, since the simulation normally has no friction. The next steps need the wheels to hold their direction.
 
 ## Step 3: Drive with the wheels off the floor
 
