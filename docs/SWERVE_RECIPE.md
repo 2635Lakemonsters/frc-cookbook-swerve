@@ -195,23 +195,25 @@ You know this from a bicycle. A kilogram on the rim is harder to get going than 
 <details>
 <summary>Where does the 4.5 kg come from? (optional)</summary>
 
-A spinning part's **equivalent mass** depends on its moment of inertia, and on how much faster than the wheel it turns:
-
-```
-equivalent mass = inertia * (gear ratio to the wheel)² / (wheel radius)²
-```
-
-The gear ratio is squared, so fast parts count for much more. Here is one MK5n drive, with rough assumptions. CTRE and SDS don't appear to publish these inertias.
-
-| Part | Assumed inertia | Gear ratio to the wheel | Equivalent mass |
-| --- | --- | --- | --- |
-| X60 rotor | 0.0001 kg·m² | 6.027 | 1.4 kg |
-| Wheel (about 0.25 kg) | 0.00045 kg·m² | 1 | 0.17 kg |
-| Gears | Not estimated one by one | Between 1 and 6 | Perhaps 0.1 kg |
-
-That is about 1.7 kg for each module, or nearly 7 kg for four. **The rotor is most of it**, although it is much lighter than the wheel. With a rotor inertia of 0.00006 instead, the total is about 4.5 kg. So treat 4.5 kg as a guess of the right size, not a result.
-
-It matters less than it looks: 2 kg more or less changes this robot's kA by about 5%, and a heavier competition robot's by less.
+> A spinning part's **equivalent mass** depends on its moment of inertia, and on how much faster than the wheel it turns:
+>
+> ```
+> equivalent mass = inertia * (gear ratio to the wheel)² / (wheel radius)²
+> ```
+>
+> The gear ratio is squared, so fast parts count for much more. Here is one MK5n drive, with rough assumptions. CTRE and SDS don't appear to publish these inertias.
+>
+> | Part | Assumed inertia | Gear ratio to the wheel | Equivalent mass |
+> | --- | --- | --- | --- |
+> | X60 rotor | 0.0001 kg·m² | 6.027 | 1.4 kg |
+> | Wheel (about 0.25 kg) | 0.00045 kg·m² | 1 | 0.17 kg |
+> | Gears | Not estimated one by one | Between 1 and 6 | Perhaps 0.1 kg |
+>
+> That is about 1.7 kg for each module, or nearly 7 kg for four. **The rotor is most of it**, although it is much lighter than the wheel. With a rotor inertia of 0.00006 instead, the total is about 4.5 kg. So treat 4.5 kg as a guess of the right size, not a result.
+>
+> It matters less than it looks: 2 kg more or less changes this robot's kA by about 5%, and a heavier competition robot's by less.
+>
+> *End of the optional sidebar. Carry on with item 2.*
 
 </details>
 
