@@ -22,8 +22,8 @@ For each experiment, **write down your prediction before you run it.** A wrong p
 
 1. In VS Code, press Ctrl+Shift+P, choose **WPILib: Simulate Robot Code**, and accept **Sim GUI**.
 2. Check that **Joystick[0]** says Keyboard 0. If it doesn't, drag **Keyboard 0** onto it from System Joysticks.
-3. **Find the numbers.** Make the small **NetworkTables** window bigger and scroll down. Open `Telemetry > Swerve` for what the robot reports, and `Tunables > Swerve` for values you can change while it runs. `FL`, `FR`, `BL` and `BR` are the four modules: front left, front right, back left and back right.
-4. **See the field.** Open `Field` from the **NetworkTables** menu, under Telemetry. It shows where the robot *thinks* it is, and also where it really is.
+3. **Find the numbers.** The simulator has a small window titled **NetworkTables**. Make it bigger and scroll down. Open `Telemetry > Swerve` in it for what the robot reports, and `Tunables > Swerve` for values you can change while it runs. `FL`, `FR`, `BL` and `BR` are the four modules: front left, front right, back left and back right.
+4. **See the field.** This is in the **NetworkTables menu**, in the bar across the top of the simulator, not in the window from step 3. Choose **Telemetry**, then **Field**. A picture of the field opens, showing where the robot *thinks* it is, and also where it really is.
 5. **Make a plot.** Choose **Plot > New Plot Window**, click **Add plot**, and drag `FL > Steer angle (deg)` and `FL > Steer goal (deg)` onto it.
 6. In Robot State, choose **Teleoperated**, then **Enable**. Click an empty part of the simulator window before using the keys.
 
@@ -326,19 +326,37 @@ As on a shooter, **kV does most of the work**, and kP fixes what is left over. k
 
 **Checkpoint:** `Drive kV` is yours, `Drive kS` and `Drive kP` are 0, `Slip current (A)` is 40. (Step 5 explains the 40.) Choose **Teleoperated**, enable, and plot `FL > Drive speed (motor rps)` with `FL > Drive goal (motor rps)`.
 
-Hold **C** to drive at `Test speed (m per s)`. Press **B** to go back when you run out of room. These are simulated results:
+Hold **C** to drive at `Test speed (m per s)`. Do each run at 1 m/s (goal 18.9 motor rps) and again at 2 m/s (goal 37.8). When the speed levels off, write down how far it is below the goal.
 
-| What's wrong | Drive kP | At 1 m/s (goal 18.9) | At 2 m/s (goal 37.8) |
-| --- | --- | --- | --- |
-| Nothing | 0 | Right | Right |
-| `Drive kV` = 0 | 0.1 | 8.6 | 17.3 |
-| `Drive kV` = 0 | 0.4 | 14.6 | 29.1 |
-| `Drive kV` 10% too low | 0 | 1.9 low | 3.8 low |
-| `Drive kV` 10% too low | 0.2 | 0.7 low | 1.4 low |
-| `Sim > Drive friction (V)` = 0.2 | 0 | 1.8 low | 1.8 low |
-| `Sim > Drive friction (V)` = 0.2 | 0.2 | 0.7 low | 0.7 low |
+**B** puts the robot back in the middle of the field. The simulation has no walls. On a real robot, make sure it has room before you hold **C**.
 
-The pattern tells you which gain to fix. **The same error at every speed is kS. An error that grows with speed is kV.**
+With your gains, the speed should match the goal. Now break one thing at a time, predict the error at both speeds, and try it. Put it back before the next one.
+
+| Try | Set | Then try `Drive kP` at |
+| --- | --- | --- |
+| No kV | `Drive kV` = 0 | 0.1, 0.4 |
+| kV 10% low | `Drive kV` = 0.9 × yours | 0, 0.2 |
+| Friction | `Sim > Drive friction (V)` = 0.2 | 0, 0.2 |
+
+**Which error stays the same at both speeds, and which grows? What does that tell you about which gain is wrong?**
+
+<details>
+<summary><b>Simulated results (open after you've tried it)</b></summary>
+
+> These are how far the speed is below the goal, in motor rps.
+>
+> | What's wrong | Drive kP | At 1 m/s | At 2 m/s |
+> | --- | --- | --- | --- |
+> | `Drive kV` = 0 | 0.1 | 10.3 | 20.5 |
+> | `Drive kV` = 0 | 0.4 | 4.3 | 8.7 |
+> | `Drive kV` 10% too low | 0 | 1.9 | 3.8 |
+> | `Drive kV` 10% too low | 0.2 | 0.7 | 1.4 |
+> | `Sim > Drive friction (V)` = 0.2 | 0 | 1.8 | 1.8 |
+> | `Sim > Drive friction (V)` = 0.2 | 0.2 | 0.7 | 0.7 |
+>
+> The pattern tells you which gain to fix. **The same error at every speed is kS. An error that grows with speed is kV.**
+
+</details>
 
 Put everything back, and choose a drive kP between 0.1 and 0.4. **The simulation won't tell you when kP is too high.** It stays smooth even at 1.5, because it leaves out the slack in the gears. A real module will chatter long before that.
 
