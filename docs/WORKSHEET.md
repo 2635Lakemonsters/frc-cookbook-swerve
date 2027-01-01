@@ -36,8 +36,8 @@ Name: ______________________    Date: ______________
 | Predicted speed with 2 V | |
 | Speed with 1 V | |
 | Speed with 2 V | |
-| kV = 1 / (speed2 − speed1) | |
-| kS = 1 − kV × speed1 | |
+| kV (slope of the line) | |
+| kS (where the line crosses the volts axis) | |
 
 | Second run: `Steer friction (V)` = 0.3 | |
 | --- | --- |
@@ -45,8 +45,8 @@ Name: ______________________    Date: ______________
 | Predicted speed with 2 V | |
 | Speed with 1 V | |
 | Speed with 2 V | |
-| kV = 1 / (speed2 − speed1) | |
-| kS = 1 − kV × speed1 | |
+| kV (slope of the line) | |
+| kS (where the line crosses the volts axis) | |
 
 | Experiment | Predicted | Actual |
 | --- | --- | --- |
@@ -66,8 +66,8 @@ Name: ______________________    Date: ______________
 | Predicted speed with 4 V | |
 | Speed with 2 V | |
 | Speed with 4 V | |
-| kV = 2 / (speed2 − speed1) | |
-| kS = 2 − kV × speed1 | |
+| kV (slope of the line) | |
+| kS (where the line crosses the volts axis) | |
 
 | Second run: on blocks, `Drive friction (V)` = 0.2 | |
 | --- | --- |
@@ -75,8 +75,8 @@ Name: ______________________    Date: ______________
 | Predicted speed with 4 V | |
 | Speed with 2 V | |
 | Speed with 4 V | |
-| kV = 2 / (speed2 − speed1) | |
-| kS = 2 − kV × speed1 | |
+| kV (slope of the line) | |
+| kS (where the line crosses the volts axis) | |
 
 ## Step 4: Put it on the floor
 

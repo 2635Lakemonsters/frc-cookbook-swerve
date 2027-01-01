@@ -90,14 +90,24 @@ Do this before using any feedback. If a direction is wrong, feedback drives the 
 Start the simulator again, choose **Utility** in Robot State, and enable. The robot code now sends `Tunables > Swerve > Test steer volts` to all four steering motors, with no feedforward and no PID.
 
 1. Set it to 1. Every module must turn **counterclockwise**, and `Steer speed (rps)` must be positive. The simulation can't get this wrong, because it uses the same constants as the robot code. A real robot can.
-2. Write down the speed at 1 V and at 2 V. Then:
+2. Write down the speed at 1 V and at 2 V.
+
+**Fit a line to them.** This is the straight line from math class, y = mx + b:
 
 ```
-kV = (2 - 1) / (speed2 - speed1)
-kS = 1 - kV * speed1
+volts = kV * speed + kS
 ```
 
-**kS** is the voltage it takes just to overcome friction, about the same at every speed. The simulation starts with none, so kS should be near 0. Now set `Sim > Steer friction (V)` to 0.3 and measure again. Has kV changed? Does kS match?
+Plot **speed across and volts up**. Your two measurements are two points on the line. **kV is its slope**, and **kS is where it crosses the volts axis**.
+
+![Volts against speed: two measured points joined by a straight line. Its slope is kV, and it crosses the volts axis at kS.](images/kv-ks-line.svg)
+
+```
+kV = rise / run = (2 - 1) / (speed2 - speed1)
+kS = 1 - kV * speed1        (put one point into the line, and solve for kS)
+```
+
+**kS** is the voltage it takes just to overcome friction, about the same at every speed. The simulation starts with none, so kS should be near 0. It may come out a little above or below, even slightly negative, because each speed is only a reading. Now set `Sim > Steer friction (V)` to 0.3 and measure again. Has kV changed? Does kS match?
 
 Set the friction and `Test steer volts` back to 0.
 
@@ -154,7 +164,7 @@ A real robot is first run up on blocks, for safety. It also makes measuring easi
 **Checkpoint:** your steering gains are in `SwerveConstants.java`. Restart, set `Sim > On blocks` to true, choose **Utility** and enable.
 
 1. Set `Test drive volts` to 1. All four wheels must drive the robot **forward**, and all four `Drive speed (motor rps)` values must be positive. On a real robot, look at the wheels, not only at the numbers.
-2. Write down the speed at 2 V and at 4 V. Calculate kV and kS as you did for steering. This time the voltages differ by 2 V.
+2. Write down the speed at 2 V and at 4 V. Fit the same line to get kV and kS, as you did for steering. This time the rise is 2 V.
 3. Set `Sim > Drive friction (V)` to 0.2, and measure again.
 
 Put your kV in `DRIVE_KV`. Set the friction and the test volts to 0, and `On blocks` to false.
