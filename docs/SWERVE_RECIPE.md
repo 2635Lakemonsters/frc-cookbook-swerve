@@ -1,5 +1,7 @@
 # Recipe: tune a swerve chassis
 
+> Read this in VS Code's preview (Ctrl+Shift+V) or on GitHub. Some other viewers show the hidden answers.
+
 You already know how to configure a Talon FX, run it to a position or a speed, and tune PID by hand. This recipe shows where a swerve chassis's numbers come from, so you can calculate most of them before the robot exists.
 
 This recipe is about **tuning** a chassis, not designing one. The mechanism is taken as it is. It stops at driving to a point, and doesn't cover path following.
@@ -228,6 +230,27 @@ That makes the mass act like a small flywheel on the motor shaft. Its **moment o
 ```
 inertia at the motor = mass each motor moves * (distance per radian)²
 ```
+
+<details>
+<summary>What is "distance per radian", and why is it squared? (optional)</summary>
+
+> **Distance per radian is a radius.** A radian is the turn that moves a wheel's rim by exactly one radius. So a wheel of radius 5 cm moves the robot 5 cm for each radian it turns.
+>
+> Our motor turns 6.027 times as far as its wheel, so for each radian of the **motor**, the robot moves 0.0508 m / 6.027 = 0.0084 m. That is the radius of the wheel you could bolt **straight onto the motor shaft**, with no gearbox, and get the same motion. The robot behaves as if each motor drove it on a wheel about **17 mm across**.
+>
+> **Why it is squared.** Think of that small wheel as a winch drum of radius `d`, and the carpet as the rope. The motor speeds up at `α`:
+>
+> | | |
+> | --- | --- |
+> | The robot speeds up by | `a = α * d` |
+> | That takes a force of | `F = m * a` |
+> | Which takes a motor torque of | `torque = F * d = m * d² * α` |
+>
+> Compare that with `torque = J * α`, the spinning version of `F = ma`, and `J = m * d²`. The `d` appears twice: once to turn the motor's motion into the robot's, and once to turn the robot's force back into motor torque.
+>
+> *End of the optional sidebar. Carry on with item 3.*
+
+</details>
 
 **3. How much torque does each volt give?** At 12 V the motor makes 7.157 N·m at stall and draws 374.4 A.
 
