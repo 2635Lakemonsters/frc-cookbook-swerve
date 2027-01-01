@@ -188,18 +188,43 @@ Put your kV in `DRIVE_KV`. Set the friction and the test volts to 0, and `On blo
 
 **kA** is the extra voltage for each unit of acceleration. With wheels off the floor there's hardly anything to accelerate. On the floor, the motors have to move the whole robot, so **the robot's mass is part of every drive motor's kA.**
 
-**1. How much mass does each motor move?** The robot is 35 kg. The wheels, gears and motor rotors have to spin up as well, which feels like another 4.5 kg. Four motors share the total.
+**1. How much mass does each motor move?** The robot is 35 kg. The wheels, gears and motor rotors have to spin up too. That takes as much extra force as adding about 4.5 kg to the robot, which is called their **equivalent mass**. Four motors share the total.
 
-**2. What does that mass feel like to the motor?** The wheels and gears stand between them. For each radian the motor turns, the robot moves only
+You know this from a bicycle. A kilogram on the rim is harder to get going than a kilogram on the frame, because the rim has to move forward **and** spin. On the rim, 1 kg acts like about 2 kg. A part that is geared to spin faster than the wheel, like a motor's rotor, counts for much more than its weight.
+
+<details>
+<summary>Where does the 4.5 kg come from? (optional)</summary>
+
+A spinning part's **equivalent mass** depends on its moment of inertia, and on how much faster than the wheel it turns:
+
+```
+equivalent mass = inertia * (gear ratio to the wheel)² / (wheel radius)²
+```
+
+The gear ratio is squared, so fast parts count for much more. Here is one MK5n drive, with rough assumptions. CTRE and SDS don't appear to publish these inertias.
+
+| Part | Assumed inertia | Gear ratio to the wheel | Equivalent mass |
+| --- | --- | --- | --- |
+| X60 rotor | 0.0001 kg·m² | 6.027 | 1.4 kg |
+| Wheel (about 0.25 kg) | 0.00045 kg·m² | 1 | 0.17 kg |
+| Gears | Not estimated one by one | Between 1 and 6 | Perhaps 0.1 kg |
+
+That is about 1.7 kg for each module, or nearly 7 kg for four. **The rotor is most of it**, although it is much lighter than the wheel. With a rotor inertia of 0.00006 instead, the total is about 4.5 kg. So treat 4.5 kg as a guess of the right size, not a result.
+
+It matters less than it looks: 2 kg more or less changes this robot's kA by about 5%, and a heavier competition robot's by less.
+
+</details>
+
+**2. How does that mass act on the motor?** The wheels and gears stand between them. For each radian the motor turns, the robot moves only
 
 ```
 distance per radian = wheel radius / gear ratio        (0.0508 m / 6.027)
 ```
 
-That makes the mass feel like a small flywheel on the motor shaft. Its **moment of inertia**, which says how hard something is to spin up, is:
+That makes the mass act like a small flywheel on the motor shaft. Its **moment of inertia**, which says how hard something is to spin up, is:
 
 ```
-inertia at the motor = mass per motor * (distance per radian)²
+inertia at the motor = mass each motor moves * (distance per radian)²
 ```
 
 **3. How much torque does each volt give?** At 12 V the motor makes 7.157 N·m at stall and draws 374.4 A.

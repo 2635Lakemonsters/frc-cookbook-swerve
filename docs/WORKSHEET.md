@@ -20,7 +20,7 @@ Name: ______________________    Date: ______________
 | Drive gear ratio | 6.027 : 1 |
 | Wheel radius | 0.0508 m (2 in) |
 | Robot mass (estimate) | 35 kg |
-| Extra mass the spinning parts feel like (guess) | 4.5 kg |
+| Equivalent mass of the spinning parts (guess) | 4.5 kg |
 | Grip | 1.1 |
 
 ## Step 2: Steer the modules
@@ -89,7 +89,7 @@ Name: ______________________    Date: ______________
 | R = 12 / stall current | | |
 | Kt = stall torque / stall current | | |
 | Torque per volt = Kt / R | | |
-| Mass per motor | | |
+| Mass each drive motor moves = (robot mass + equivalent mass of spinning parts) / number of drive motors | | |
 | Distance per radian = wheel radius / gear ratio | | |
 | Inertia at the motor | | |
 | **Drive kA** = inertia × 2π / torque per volt | | |
