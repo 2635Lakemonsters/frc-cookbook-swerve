@@ -384,9 +384,9 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
       var steer = getModule(i).getSteerMotor();
       var drive = getModule(i).getDriveMotor();
       double angle = steer.getPosition().getValueAsDouble();
-      double error = steer.getClosedLoopError().getValueAsDouble();
+      double goal = steer.getClosedLoopReference().getValueAsDouble();
       Telemetry.log(name + "Steer angle (deg)", wrapped(angle));
-      Telemetry.log(name + "Steer goal (deg)", wrapped(angle + error));
+      Telemetry.log(name + "Steer goal (deg)", wrapped(goal));
       Telemetry.log(name + "Steer speed (rps)", steer.getVelocity().getValueAsDouble());
       Telemetry.log(name + "Steer volts", steer.getMotorVoltage().getValueAsDouble());
       Telemetry.log(name + "Drive speed (motor rps)", drive.getVelocity().getValueAsDouble());
