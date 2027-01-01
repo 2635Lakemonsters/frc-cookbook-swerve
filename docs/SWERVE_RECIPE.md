@@ -286,20 +286,35 @@ Expect it to be a few percent above your calculation. A tire has to slide a tiny
 
 ### Experiment: what does kA depend on?
 
-Predict which of these is highest and lowest. Then measure each with a step of 1 V, starting from rest.
+Predict which kA is highest and which is lowest. Then measure each with a 1 V step in **Utility**, starting from rest.
 
-| Try | kA compared with driving straight |
-| --- | --- |
-| `Test spinning` = true | About 20% lower |
-| `Sim > Extra mass (kg)` = 20 | About 45% higher |
-| `Sim > On blocks` = true | A small fraction |
-| A step of 3 V instead of 1 V | Seems to be double! |
+| Try | Set | What it does |
+| --- | --- | --- |
+| Straight | Nothing extra | The robot drives forward |
+| Spinning | `Tunables > Swerve > Test spinning` = true | The wheels point around a circle, so the robot turns in place |
+| Extra mass | `Sim > Extra mass (kg)` = 20 | The robot is 20 kg heavier |
+| On blocks | `Sim > On blocks` = true | The wheels turn in the air |
+| A bigger step | `Test drive volts` = 3 instead of 1 | The same drive, pushed harder |
 
-- **Spinning** depends on the robot's moment of inertia, not its mass. This robot is easier to spin than to push. A robot with heavy parts at its corners could be the other way round.
-- **On blocks** is why you can't measure kA on a cart.
-- **The 3 V step** didn't change kA. The wheels slipped, so the motors sped up while the robot lagged behind, and the measurement is worthless. Step 5 is about that.
+Change one thing at a time, and put it back before the next.
 
-Put everything back.
+<details>
+<summary>Check your answers (try the experiment first)</summary>
+
+> | Try | kA compared with driving straight |
+> | --- | --- |
+> | Spinning | About 20% lower |
+> | Extra mass | About 45% higher |
+> | On blocks | A small fraction |
+> | A bigger step | Seems to be double! |
+>
+> - **Spinning** depends on the robot's moment of inertia, not its mass. This robot is easier to spin than to push. A robot with heavy parts at its corners could be the other way round.
+> - **On blocks** is why you can't measure kA on a cart.
+> - **The 3 V step** didn't change kA. The wheels slipped, so the motors sped up while the robot lagged behind, and the measurement is worthless. Step 5 is about that.
+>
+> *End of the answers.*
+
+</details>
 
 ### Add feedback for speed
 
