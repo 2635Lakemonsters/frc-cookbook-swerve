@@ -4,7 +4,11 @@ You already know how to configure a Talon FX, run it to a position or a speed, a
 
 This recipe is about **tuning** a chassis, not designing one. The mechanism is taken as it is. It stops at driving to a point, and doesn't cover path following.
 
-This is the teaching track. You will work in simulation first, and the last step moves to a real robot. If you already know this material and need to bring up a competition robot, use the [competition checklist](COMPETITION_CHECKLIST.md).
+**This is how you learn to tune a swerve chassis, not how you tune one on the day.** The recipe is slow on purpose: you predict, break things, and measure them again to see why each number is what it is.
+
+Tuning a real robot is much shorter. You calculate what you can, check directions, measure a few values and tune the feedback, without the predictions and what-if experiments. That is the [competition checklist](COMPETITION_CHECKLIST.md). The safety checks stay.
+
+Here you work in simulation first, and the last step moves to a real robot.
 
 A swerve chassis looks complicated because it has eight motors. But it's only two mechanisms, four times over: **steering is a position loop, like an arm without gravity, and driving is a speed loop, like a shooter.** What's new is that the wheels push on a floor, and they can slip.
 

@@ -20,6 +20,8 @@ Students who already know Java, Commands v2, Phoenix 6 and hand-tuned PID. It do
 | Bring up a real chassis | [The competition checklist](docs/COMPETITION_CHECKLIST.md) |
 | Rebuild the project from scratch | [The build guide](docs/BUILD_GUIDE.md) |
 
+**The recipe is a teaching flow.** It is slow on purpose, with predictions and experiments that show why each number is what it is. Tuning a real robot is much shorter: follow the [competition checklist](docs/COMPETITION_CHECKLIST.md).
+
 ## What you need
 
 - WPILib 2027 beta (2027.1-1), which includes Java 25
